@@ -60,7 +60,7 @@ This function should only modify configuration layer settings."
           osx-dictionary-dictionary-choice "English")
      (python :variables
              python-format-on-save t
-             python-formatter 'black
+             python-formatter 'ruff
              python-fill-column 81)
 
      deft
