@@ -1,5 +1,5 @@
 " VIM configuration by Dustin Wheeler
-" Created 2019-04-16, edited 2021-03-31
+" Created 2019-04-16, edited 2026-12-18
 
 "Remove compatibility with Vi
 set nocompatible
@@ -24,10 +24,6 @@ Plug 'altercation/vim-colors-solarized'	" Add Solarized color scheme
 
 " Any valid git URL is allowed
 " Plug 'https://github.com/junegunn/vim-github-dashboard.git'
-
-" Multiple Plug commands can be written in a single line using | separators
-" Enable <Tab> completion and load a default snippets set
-Plug 'vim-scripts/ultisnips' | Plug 'honza/vim-snippets'
 
 " On-demand loading
 Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' }
