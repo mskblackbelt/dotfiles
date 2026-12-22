@@ -41,11 +41,17 @@ function myip () {
 function flush () {
   sudo killall -HUP mDNSResponder # Flush DNS cache
   }
-  
+
 if _command_exists uvx; then
   function speedtest () {
-    uvx speedtest-cli; 
+    uvx speedtest-cli;
     }
+fi
+
+if _command_exists gpconnect; then
+  function hcvpn () {
+    sudo gpclient connect vp6.hunter.cuny.edu --dashboard --hip
+  }
 fi
 
 # Misc. functions to extend OS X application control
@@ -82,55 +88,54 @@ if [[ $IS_MAC -eq 1 ]]; then
       sed '/^\\$/d' | pbcopy
   }
 
-	function fix_airplay {
+	function fix_airplay () {
 	  sudo killall coreaudiod
 	}
-	
 
 	# Quit running application
-	quit () {
+	function quit () {
 	    for app in $*; do
 	        osascript -e 'quit app "'$app'"'
 	    done
 	}
-	
+
 	# Relaunch application
-	relaunch () {
+	function relaunch () {
 	    for app in $*; do
 	        osascript -e 'quit app "'$app'"';
 	        sleep 5;
 	        open -a $app
 	    done
 	}
-	
+
   # Force eject a volume
 	function forceeject () {
     if (( $# == 0 ))
-      then echo "Please specify a volume."; 
+      then echo "Please specify a volume.";
       else
         hdiutil detach -force $1;
     fi
   }
-	
+
 	# Repair the "Open with…" menu in the Finder
 	function fixopenwith () {
     /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/\
-LaunchServices.framework/Versions/A/Support/lsregister -kill -r -domain local -domain user; 
-    killall Finder; 
+LaunchServices.framework/Versions/A/Support/lsregister -kill -r -domain local -domain user;
+    killall Finder;
     echo 'Open With has been rebuilt, Finder will relaunch'
   }
-  
+
 	# Repair the services available in the OS X share sheet
 	function fixsharesheet () {
     /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -kill -seed;
-    killall Finder; 
+    killall Finder;
     echo 'Sharing services have been reseeded, check your share sheet options.'
   }
-  
+
   # -------------------------------------------------------------------
   # Collection of aliases from matias bynens dotfiles
   # -------------------------------------------------------------------
-  
+
   # Hide/show all desktop icons (useful when presenting)
   function hidedesktop () {
     defaults write com.apple.finder CreateDesktop -bool false && killall Finder
@@ -138,7 +143,7 @@ LaunchServices.framework/Versions/A/Support/lsregister -kill -r -domain local -d
   function showdesktop () {
     defaults write com.apple.finder CreateDesktop -bool true && killall Finder
   }
-  
+
   # Merge PDF files with macOS's built-in Combine PDF Pages tool, which copies
   # pages without re-rendering them
   # Usage: `mergepdf output.pdf input{1,2,3}.pdf`
@@ -150,7 +155,7 @@ LaunchServices.framework/Versions/A/Support/lsregister -kill -r -domain local -d
     local out=$1; shift
     "/System/Library/Automator/Combine PDF Pages.action/Contents/MacOS/join" -o "$out" "$@"
   }
-  
+
   # Disable/enable Spotlight
   function spotoff () {
     sudo mdutil -a -i off
@@ -158,13 +163,13 @@ LaunchServices.framework/Versions/A/Support/lsregister -kill -r -domain local -d
   function spoton () {
     sudo mdutil -a -i on
   }
-  
+
   # Lock the screen (when going AFK): sleeps the display, which locks it when
   # "Require password after screen saver begins or display is turned off" is on
   function afk () {
     pmset displaysleepnow
   }
-    
+
 fi
 
 # Detect empty enter, execute git status if in git dir
@@ -172,7 +177,7 @@ magic-enter () {
         if [[ -z $BUFFER ]]; then
           if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
             echo -ne '\n'
-            git status 
+            git status
           fi
           zle accept-line
         else
